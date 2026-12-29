@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode, Ref } from "react";
 import { Button } from "@/components/ui/button";
 import { CaretIcon } from "@/components/ui/icons";
 import { classNames } from "@/lib/class-names";
-import type { Step } from "@bundle-builder/shared/catalog";
+import type { Step } from "bundle-builder-shared/catalog";
 import styles from "./step-section.module.css";
 
 type StepSectionProps = {

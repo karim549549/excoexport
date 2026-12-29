@@ -1,5 +1,5 @@
-import type { Order } from '@bundle-builder/shared/api';
-import type { Quantities } from '@bundle-builder/shared/catalog';
+import type { Order } from 'bundle-builder-shared/api';
+import type { Quantities } from 'bundle-builder-shared/catalog';
 import { Injectable } from '@nestjs/common';
 import { CheckoutOrchestrator } from './orchestration/checkout.orchestrator';
 

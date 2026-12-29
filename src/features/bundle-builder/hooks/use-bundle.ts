@@ -1,7 +1,7 @@
 "use client";
 
-import { parseBundle } from "@bundle-builder/shared/bundle";
-import type { Catalog } from "@bundle-builder/shared/catalog";
+import { parseBundle } from "bundle-builder-shared/bundle";
+import type { Catalog } from "bundle-builder-shared/catalog";
 import { useEffect, useReducer, useRef } from "react";
 import { fetchSavedBundle } from "../api/bundle-api";
 import { bundleReducer } from "../model/bundle-reducer";

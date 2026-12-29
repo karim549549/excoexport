@@ -3,7 +3,7 @@ import {
   CheckoutSchema,
   type Order,
   OrderSchema,
-} from '@bundle-builder/shared/api';
+} from 'bundle-builder-shared/api';
 import { Body, Controller, Post } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiErrorResponses } from '../common/decorators/api-error-responses.decorator';

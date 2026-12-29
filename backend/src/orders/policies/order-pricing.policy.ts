@@ -1,6 +1,6 @@
-import type { Order } from '@bundle-builder/shared/api';
-import type { Catalog, Quantities } from '@bundle-builder/shared/catalog';
-import { bundleTotals, reviewGroups } from '@bundle-builder/shared/pricing';
+import type { Order } from 'bundle-builder-shared/api';
+import type { Catalog, Quantities } from 'bundle-builder-shared/catalog';
+import { bundleTotals, reviewGroups } from 'bundle-builder-shared/pricing';
 import { Injectable } from '@nestjs/common';
 
 export type PricedOrder = Omit<Order, 'id' | 'lines'> & {

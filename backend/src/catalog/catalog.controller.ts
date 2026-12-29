@@ -1,4 +1,4 @@
-import { type Catalog, CatalogSchema } from '@bundle-builder/shared/catalog';
+import { type Catalog, CatalogSchema } from 'bundle-builder-shared/catalog';
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiErrorResponses } from '../common/decorators/api-error-responses.decorator';

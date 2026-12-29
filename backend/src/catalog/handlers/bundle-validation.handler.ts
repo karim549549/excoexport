@@ -1,5 +1,5 @@
-import { productLineKeys, quantityLimits } from '@bundle-builder/shared/bundle';
-import type { Catalog, Quantities } from '@bundle-builder/shared/catalog';
+import { productLineKeys, quantityLimits } from 'bundle-builder-shared/bundle';
+import type { Catalog, Quantities } from 'bundle-builder-shared/catalog';
 import { Injectable } from '@nestjs/common';
 import { BaseValidationHandler } from '../../common/handlers/base-validation.handler';
 

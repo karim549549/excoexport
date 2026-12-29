@@ -4,7 +4,7 @@
   --breakpoint-tablet: 768px;
   --breakpoint-desktop: 1240px;
 
-  --font-sans: "Gilroy", var(--font-urbanist), sans-serif;
+  --font-sans: var(--font-urbanist), sans-serif;
 
   --color-*: initial;
   --color-white: #ffffff;
@@ -38,4 +38,28 @@
 
   --tracking-wide: 0.6px;
   --tracking-label: 1.6px;
+}
+
+/*
+ * Spacing that only the stand-in font needs, because its letters and digits differ from Gilroy in width.
+ * Set these to 0px when the Gilroy files are added.
+ */
+:root {
+  --fit-price: -0.6px;
+  --fit-total: -0.9px;
+  --fit-button: 0.4px;
+  --fit-financing: 0.25px;
+}
+
+/* Figma draws half-pixel lines. A normal screen shows them as one pixel at half strength. */
+:root {
+  --hairline: 1px;
+  --hairline-strength: 50%;
+}
+
+@media (resolution >= 2dppx) {
+  :root {
+    --hairline: 0.5px;
+    --hairline-strength: 100%;
+  }
 }

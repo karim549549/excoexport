@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { classNames } from "@/lib/class-names";
-import type { Variant } from "@bundle-builder/shared/catalog";
+import type { Variant } from "bundle-builder-shared/catalog";
 import styles from "./variant-picker.module.css";
 
 type VariantPickerProps = {

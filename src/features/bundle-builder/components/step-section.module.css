@@ -15,10 +15,12 @@
 
 /* Hairlines are shadows, so they take no space, like strokes in Figma. */
 .body {
+  --line: color-mix(in srgb, var(--color-ink) var(--hairline-strength), transparent);
+
   padding: 20px 15px;
   box-shadow:
-    inset 0 0.5px var(--color-ink),
-    inset 0 -0.5px var(--color-ink);
+    inset 0 var(--hairline) var(--line),
+    inset 0 calc(var(--hairline) * -1) var(--line);
 }
 
 .open {
@@ -27,7 +29,7 @@
 }
 
 .open .body {
-  box-shadow: inset 0 0.5px var(--color-ink);
+  box-shadow: inset 0 var(--hairline) var(--line);
 }
 
 .header {

@@ -16,7 +16,7 @@
     "db:seed": "nest build && node dist/seed"
   },
   "dependencies": {
-    "@bundle-builder/shared": "*",
+    "bundle-builder-shared": "^1.0.0",
     "@nestjs/common": "^12.8.0",
     "@nestjs/config": "^12.1.2",
     "@nestjs/core": "^12.8.0",

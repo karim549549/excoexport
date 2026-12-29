@@ -1,5 +1,5 @@
-import type { BundleState, Catalog } from "@bundle-builder/shared/catalog";
-import { bundleTotals, type ReviewGroup, reviewGroups } from "@bundle-builder/shared/pricing";
+import type { BundleState, Catalog } from "bundle-builder-shared/catalog";
+import { bundleTotals, type ReviewGroup, reviewGroups } from "bundle-builder-shared/pricing";
 import type { CSSProperties, Dispatch } from "react";
 import type { BundleAction } from "../model/bundle-reducer";
 import { OrderSummary } from "./order-summary";

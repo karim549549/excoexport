@@ -1,5 +1,5 @@
-import { lineKey } from "@bundle-builder/shared/bundle";
-import type { BundleState, Product } from "@bundle-builder/shared/catalog";
+import { lineKey } from "bundle-builder-shared/bundle";
+import type { BundleState, Product } from "bundle-builder-shared/catalog";
 
 export function activeVariantId(state: BundleState, product: Product): string | undefined {
   return state.activeVariants[product.id] ?? product.variants?.[0]?.id;

@@ -1,4 +1,4 @@
-import type { Catalog, Quantities } from '@bundle-builder/shared/catalog';
+import type { Catalog, Quantities } from 'bundle-builder-shared/catalog';
 import { Injectable } from '@nestjs/common';
 import { TransactionManager } from '../common/services/transaction-manager.service';
 import { CatalogNotReadyException } from './exceptions/catalog-not-ready.exception';

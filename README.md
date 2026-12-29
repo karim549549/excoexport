@@ -50,12 +50,15 @@ The folder rules of both sides are in [docs/architecture.md](docs/architecture.m
 ## Decisions
 
 - **Font.** The design uses Gilroy (and TT Norms Pro on one button), which are paid fonts. The page
-  uses Gilroy if the computer has it, otherwise Urbanist, a free font scaled to the same text width.
+  uses Urbanist, a free font scaled and spaced to sit where the design's text sits. The letter shapes
+  still differ. To use Gilroy, add its files in `src/styles/fonts.ts` and set the `--fit-*` values in
+  `src/styles/tokens.css` to 0.
 - **Two prices for Cam Pan v3.** The card says $34.98 but the review charges $47.98 for two. Both are
   kept, as `price` and `bundlePrice`, so the page matches the design and the total is $187.89.
 - **Card spacing.** A few cards differ by some pixels in the design. Those values are in the data
   (`cardLayout`), so one card component covers all of them.
 - **Phone.** The phone frame shows every step closed. Step 1 still starts open, as the brief asks.
+  That frame also points the arrows of closed steps 2 and 4 up. Here an arrow points up only when open.
 - **Next button.** The desktop frame says "Choose your plan" and the tablet frame says "Choose your
   sensors". It always names the real next step.
 - **Tablet.** The five-in-a-row frame is a suggested tablet layout, so it is used below 1240px.

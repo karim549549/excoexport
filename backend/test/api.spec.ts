@@ -1,5 +1,5 @@
-import bundle from '@bundle-builder/shared/bundle.json';
-import { CatalogSchema } from '@bundle-builder/shared/catalog';
+import bundle from 'bundle-builder-shared/bundle.json';
+import { CatalogSchema } from 'bundle-builder-shared/catalog';
 import { PGlite } from '@electric-sql/pglite';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';

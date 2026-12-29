@@ -7,7 +7,7 @@ import type {
   ProductPresentation,
   Step,
   Variant,
-} from '@bundle-builder/shared/catalog';
+} from 'bundle-builder-shared/catalog';
 import {
   integer,
   jsonb,

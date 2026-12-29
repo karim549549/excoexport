@@ -1,11 +1,24 @@
 {
-  "name": "@bundle-builder/shared",
-  "version": "0.1.0",
-  "private": true,
+  "name": "bundle-builder-shared",
+  "version": "1.0.0",
+  "description": "Schemas, types and price calculation shared by the Bundle Builder page and API",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karim549549/excoexport.git",
+    "directory": "shared"
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
   "type": "module",
   "exports": {
     "./bundle.json": "./data/bundle.json",
-    "./*": { "types": "./dist/*.d.ts", "default": "./dist/*.js" }
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
   },
   "scripts": {
     "build": "tsc",
@@ -13,5 +26,8 @@
   },
   "dependencies": {
     "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

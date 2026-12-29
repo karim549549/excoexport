@@ -1,5 +1,5 @@
-import { clampQuantity, lineKey } from "@bundle-builder/shared/bundle";
-import type { BundleState, Product, StepId } from "@bundle-builder/shared/catalog";
+import { clampQuantity, lineKey } from "bundle-builder-shared/bundle";
+import type { BundleState, Product, StepId } from "bundle-builder-shared/catalog";
 
 export type BundleAction =
   | { type: "quantityChanged"; product: Product; variantId?: string; quantity: number }

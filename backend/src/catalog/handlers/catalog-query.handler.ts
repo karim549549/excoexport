@@ -1,4 +1,4 @@
-import type { Catalog } from '@bundle-builder/shared/catalog';
+import type { Catalog } from 'bundle-builder-shared/catalog';
 import { Injectable } from '@nestjs/common';
 import { asc } from 'drizzle-orm';
 import { BaseQueryHandler } from '../../common/handlers/base-query.handler';

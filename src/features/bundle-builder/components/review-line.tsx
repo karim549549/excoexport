@@ -1,6 +1,6 @@
-import { quantityLimits } from "@bundle-builder/shared/bundle";
-import type { Catalog, Category, Product } from "@bundle-builder/shared/catalog";
-import type { ReviewLine } from "@bundle-builder/shared/pricing";
+import { quantityLimits } from "bundle-builder-shared/bundle";
+import type { Catalog, Category, Product } from "bundle-builder-shared/catalog";
+import type { ReviewLine } from "bundle-builder-shared/pricing";
 import Image from "next/image";
 import type { Dispatch } from "react";
 import { Price } from "@/components/ui/price";

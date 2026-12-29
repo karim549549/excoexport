@@ -1,11 +1,11 @@
 import {
   type SavedBundle,
   SavedBundleSchema,
-} from '@bundle-builder/shared/api';
+} from 'bundle-builder-shared/api';
 import {
   type BundleState,
   BundleStateSchema,
-} from '@bundle-builder/shared/catalog';
+} from 'bundle-builder-shared/catalog';
 import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiErrorResponses } from '../common/decorators/api-error-responses.decorator';

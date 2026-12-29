@@ -1,5 +1,5 @@
-import bundle from '@bundle-builder/shared/bundle.json';
-import { CatalogSchema } from '@bundle-builder/shared/catalog';
+import bundle from 'bundle-builder-shared/bundle.json';
+import { CatalogSchema } from 'bundle-builder-shared/catalog';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { CatalogService } from './catalog/catalog.service';

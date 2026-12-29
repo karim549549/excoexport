@@ -1,5 +1,5 @@
-import type { BundleState, Catalog, StepId } from "@bundle-builder/shared/catalog";
-import { selectedProductCount } from "@bundle-builder/shared/pricing";
+import type { BundleState, Catalog, StepId } from "bundle-builder-shared/catalog";
+import { selectedProductCount } from "bundle-builder-shared/pricing";
 import { type Dispatch, useRef } from "react";
 import type { BundleAction } from "../model/bundle-reducer";
 import { ProductCard } from "./product-card";

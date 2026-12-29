@@ -33,7 +33,7 @@
   color: var(--color-white);
   font-size: 12px;
   line-height: 18px;
-  letter-spacing: -0.05em;
+  letter-spacing: calc(-0.05em + var(--fit-financing));
 }
 
 .total {
@@ -55,7 +55,7 @@
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
-  letter-spacing: -0.00125em;
+  letter-spacing: calc(-0.00125em + var(--fit-total));
 }
 
 .savings {

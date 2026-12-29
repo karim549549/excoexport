@@ -1,6 +1,6 @@
 "use client";
 
-import type { Catalog } from "@bundle-builder/shared/catalog";
+import type { Catalog } from "bundle-builder-shared/catalog";
 import { useBundle } from "../hooks/use-bundle";
 import styles from "./bundle-builder.module.css";
 import { ReviewPanel } from "./review-panel";

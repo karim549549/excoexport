@@ -1,5 +1,5 @@
-import { type Order, OrderSchema, type SavedBundle, SavedBundleSchema } from "@bundle-builder/shared/api";
-import type { BundleState } from "@bundle-builder/shared/catalog";
+import { type Order, OrderSchema, type SavedBundle, SavedBundleSchema } from "bundle-builder-shared/api";
+import type { BundleState } from "bundle-builder-shared/catalog";
 import type { z } from "zod";
 
 /* Every call answers null when the API is not available, because the page works without it. */

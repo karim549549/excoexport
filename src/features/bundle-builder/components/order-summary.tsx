@@ -1,8 +1,8 @@
 "use client";
 
-import type { Order } from "@bundle-builder/shared/api";
-import type { BundleState } from "@bundle-builder/shared/catalog";
-import type { Totals } from "@bundle-builder/shared/pricing";
+import type { Order } from "bundle-builder-shared/api";
+import type { BundleState } from "bundle-builder-shared/catalog";
+import type { Totals } from "bundle-builder-shared/pricing";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

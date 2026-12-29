@@ -1,7 +1,7 @@
-import { parseBundle } from "@bundle-builder/shared/bundle";
-import bundle from "@bundle-builder/shared/bundle.json";
-import { type BundleState, CatalogSchema, type Product } from "@bundle-builder/shared/catalog";
-import { bundleTotals, reviewGroups, selectedProductCount } from "@bundle-builder/shared/pricing";
+import { parseBundle } from "bundle-builder-shared/bundle";
+import bundle from "bundle-builder-shared/bundle.json";
+import { type BundleState, CatalogSchema, type Product } from "bundle-builder-shared/catalog";
+import { bundleTotals, reviewGroups, selectedProductCount } from "bundle-builder-shared/pricing";
 import { describe, expect, it } from "vitest";
 import { formatMoney } from "@/lib/format-money";
 import { activeQuantity } from "./active-variant";

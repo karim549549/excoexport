@@ -1,5 +1,5 @@
-import bundle from "@bundle-builder/shared/bundle.json";
-import { type Catalog, CatalogSchema } from "@bundle-builder/shared/catalog";
+import bundle from "bundle-builder-shared/bundle.json";
+import { type Catalog, CatalogSchema } from "bundle-builder-shared/catalog";
 import { cacheLife } from "next/cache";
 import { API_URL } from "@/lib/api-url";
 

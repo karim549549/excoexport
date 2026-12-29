@@ -1,5 +1,5 @@
-import { parseBundle } from "@bundle-builder/shared/bundle";
-import type { BundleState, Catalog } from "@bundle-builder/shared/catalog";
+import { parseBundle } from "bundle-builder-shared/bundle";
+import type { BundleState, Catalog } from "bundle-builder-shared/catalog";
 
 const STATE_KEY = "bundle-builder:v1";
 /** The id of the same bundle in the API. */

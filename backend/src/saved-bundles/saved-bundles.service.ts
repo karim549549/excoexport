@@ -1,5 +1,5 @@
-import type { SavedBundle } from '@bundle-builder/shared/api';
-import type { BundleState } from '@bundle-builder/shared/catalog';
+import type { SavedBundle } from 'bundle-builder-shared/api';
+import type { BundleState } from 'bundle-builder-shared/catalog';
 import { Injectable } from '@nestjs/common';
 import { CatalogService } from '../catalog/catalog.service';
 import { SavedBundleNotFoundException } from './exceptions/saved-bundle-not-found.exception';

@@ -1,5 +1,5 @@
-import type { SavedBundle } from '@bundle-builder/shared/api';
-import type { BundleState } from '@bundle-builder/shared/catalog';
+import type { SavedBundle } from 'bundle-builder-shared/api';
+import type { BundleState } from 'bundle-builder-shared/catalog';
 import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { BaseQueryHandler } from '../../common/handlers/base-query.handler';
