@@ -1,0 +1,41 @@
+/* Every value here comes from the Figma file. */
+@theme static {
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1240px;
+
+  --font-sans: "Gilroy", var(--font-urbanist), sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-brand: #4e2fd2;
+  --color-brand-border: #4e2fd2b3;
+  --color-panel: #edf4ff;
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #1f1f1fbf;
+  --color-obsidian: #0b0d10;
+  --color-label: #484848;
+  --color-muted: #575757;
+  --color-gray-200: #f0f4f7;
+  --color-gray-300: #e6ebf0;
+  --color-gray-400: #ced6de;
+  --color-gray-500: #a8b2bd;
+  --color-gray-600: #6f7882;
+  --color-gray-700: #525963;
+  --color-locked: #f1f1f2;
+  --color-chip-border: #cccccc;
+  --color-sale: #d8392b;
+  --color-success: #0aa288;
+  --color-success-tint: #1df0bb0a;
+  --color-link: #0000ee;
+
+  --radius-chip: 2px;
+  --radius-control: 4px;
+  --radius-media: 5px;
+  --radius-button: 7px;
+  --radius-panel: 10px;
+
+  --tracking-wide: 0.6px;
+  --tracking-label: 1.6px;
+}

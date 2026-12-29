@@ -1,0 +1,87 @@
+.line {
+  display: flex;
+  align-items: center;
+}
+
+.thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 41px;
+  height: 41px;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.name {
+  flex: 1;
+  margin: 0 12px;
+  color: var(--color-obsidian);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.005em;
+}
+
+.line > :last-child {
+  margin-left: 16px;
+}
+
+.plan {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.planName {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-black);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.002em;
+}
+
+.planName img {
+  width: 14px;
+  height: 17px;
+}
+
+@media (width >= 768px) {
+  .name {
+    font-size: 18px;
+  }
+
+  .planName {
+    font-size: 20px;
+  }
+
+  .planName img {
+    width: 26px;
+    height: 31px;
+  }
+}
+
+@media (width < 768px) or (width >= 1240px) {
+  .priceOnTop > :last-child {
+    align-self: flex-start;
+  }
+}
+
+@media (width >= 1240px) {
+  .name {
+    font-size: 14px;
+  }
+
+  .planName {
+    font-size: 16px;
+  }
+
+  .planName img {
+    width: 20px;
+    height: 23.7px;
+  }
+}

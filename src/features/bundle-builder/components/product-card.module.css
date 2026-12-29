@@ -1,0 +1,111 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--media-gap, 13px);
+  width: 100%;
+  padding: 11px;
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+}
+
+.selected {
+  box-shadow: inset 0 0 0 2px var(--color-brand-border);
+}
+
+.media {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--media-width);
+  height: var(--media-height);
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: var(--radius-panel);
+  background: var(--color-brand);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--content-width, none);
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-wide);
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: var(--tracking-wide);
+  white-space: pre-wrap;
+}
+
+.learnMore {
+  color: var(--color-link);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+@media (width >= 768px) and (width < 1240px) {
+  .card {
+    flex: 1 1 220px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 19px;
+    max-width: 290px;
+    padding: 15px 11px;
+  }
+
+  .media {
+    width: 100%;
+    height: 140px;
+  }
+
+  .content {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+@media (width >= 1240px) {
+  .card {
+    width: calc((100% - 15px) / 2);
+  }
+
+  .card:last-child:nth-child(odd) {
+    width: 360px;
+  }
+}

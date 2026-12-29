@@ -1,0 +1,11 @@
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+@media (width >= 768px) {
+  .steps {
+    gap: 13px;
+  }
+}
