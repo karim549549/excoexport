@@ -7,7 +7,7 @@ import path from 'node:path';
 
 /** Where each kind of file lives, relative to src/. Anything else is refused. */
 const PLACES = [
-  /^(main|seed|app\.module)\.ts$/,
+  /^(main|migrate|seed|app\.module)\.ts$/,
   /^config\/(app-config\.module|env\.schema)\.ts$/,
   /^database\/(database|tables|database\.module)\.ts$/,
   /^swagger\/api-docs\.ts$/,

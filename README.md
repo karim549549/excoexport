@@ -28,6 +28,26 @@ cd .. && npm run backend                 # http://localhost:4000, Swagger at /ap
 The free database is deleted after a few days unless you claim it with the `CLAIM_URL` in `backend/.env`.
 Any other Postgres works too: put its address in `DATABASE_URL`, see `backend/.env.example`.
 
+### With Docker
+
+```bash
+docker compose up --build   # page on http://localhost:3000, API on http://localhost:4000
+```
+
+This starts Postgres, creates the tables, loads the catalog, then starts the API and the page. Saved data
+stays between runs. `docker compose down -v` deletes it. `WEB_PORT` and `API_PORT` change the ports.
+
+To deploy, build the two images from the repository root and set their addresses when they start:
+
+| Image | Build | Set |
+| --- | --- | --- |
+| Page | `docker build -t bundle-builder-web .` | `API_URL` |
+| API | `docker build -f backend/Dockerfile -t bundle-builder-api .` | `DATABASE_URL` |
+
+Before the first start, and after a new migration, run the API image once with
+`sh -c "node dist/migrate && node dist/seed"`. Both images run as a non-root user, have a health check and
+hold no source code or development packages.
+
 ### Checks
 
 `npm test`, `npm run lint` and `npm run typecheck` check the page. Add `-w backend` for the API. Its

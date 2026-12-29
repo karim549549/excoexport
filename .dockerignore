@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.next
+**/.env*
+**/*.tsbuildinfo
+**/Dockerfile
+.git
+.claude
+.specify
+.dockerignore
+compose.yaml
+docs
+specs
