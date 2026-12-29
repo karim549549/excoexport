@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
     "Shared code must not know about features or pages.",
   ),
   forbid(["src/features/**"], ["@/app/*", "@/app/**"], "Features must not import from pages."),
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "backend/**", "shared/dist/**"]),
 ]);
 
 export default eslintConfig;

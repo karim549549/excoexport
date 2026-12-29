@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "backend": "npm run start:dev -w backend"
   },
   "dependencies": {
+    "@bundle-builder/shared": "*",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -25,5 +27,9 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
-  }
+  },
+  "workspaces": [
+    "shared",
+    "backend"
+  ]
 }

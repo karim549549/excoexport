@@ -1,7 +1,7 @@
+import type { BundleState, Catalog, StepId } from "@bundle-builder/shared/catalog";
+import { selectedProductCount } from "@bundle-builder/shared/pricing";
 import { type Dispatch, useRef } from "react";
 import type { BundleAction } from "../model/bundle-reducer";
-import { selectedProductCount } from "../model/selectors";
-import type { BundleState, Catalog, StepId } from "../model/types";
 import { ProductCard } from "./product-card";
 import { StepSection } from "./step-section";
 import styles from "./step-list.module.css";
@@ -30,7 +30,7 @@ export function StepList({ catalog, state, dispatch }: StepListProps) {
             key={step.id}
             step={step}
             position={`Step ${index + 1} of ${catalog.steps.length}`}
-            selectedCount={selectedProductCount(catalog, state, step.id)}
+            selectedCount={selectedProductCount(catalog, state.quantities, step.id)}
             isOpen={state.openStepId === step.id}
             nextTitle={nextStep?.title}
             headerRef={(header) => {

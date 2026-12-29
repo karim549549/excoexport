@@ -1,7 +1,7 @@
+import type { BundleState, Catalog } from "@bundle-builder/shared/catalog";
+import { bundleTotals, type ReviewGroup, reviewGroups } from "@bundle-builder/shared/pricing";
 import type { CSSProperties, Dispatch } from "react";
 import type { BundleAction } from "../model/bundle-reducer";
-import { bundleTotals, type ReviewGroup, reviewGroups } from "../model/selectors";
-import type { BundleState, Catalog } from "../model/types";
 import { OrderSummary } from "./order-summary";
 import { PlanLine, ProductLine, ShippingLine } from "./review-line";
 import styles from "./review-panel.module.css";
@@ -13,7 +13,7 @@ type ReviewPanelProps = {
 };
 
 export function ReviewPanel({ catalog, state, dispatch }: ReviewPanelProps) {
-  const groups = reviewGroups(catalog, state);
+  const groups = reviewGroups(catalog, state.quantities);
 
   return (
     <section aria-labelledby="review-title" className={styles.panel}>

@@ -5,24 +5,47 @@ Built from the EcomExperts take-home brief and Figma file.
 
 ## Run it
 
-Needs Node 22.12 or newer.
+Needs Node 22.18 or newer.
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
 ```
 
-`npm run build && npm start` runs the production build. `npm test`, `npm run lint` and
-`npm run typecheck` check the code.
+That is enough for the page: without the backend it reads `shared/data/bundle.json` and saves in the
+browser. For a production build use `npm run build && npm start`.
+
+### With the backend
+
+```bash
+cd backend
+npx create-db@latest create --env .env   # free Prisma Postgres, no account needed
+npm run db:migrate                       # creates the tables
+npm run db:seed                          # loads bundle.json into them
+cd .. && npm run backend                 # http://localhost:4000, Swagger at /api-doc
+```
+
+The free database is deleted after a few days unless you claim it with the `CLAIM_URL` in `backend/.env`.
+Any other Postgres works too: put its address in `DATABASE_URL`, see `backend/.env.example`.
+
+### Checks
+
+`npm test`, `npm run lint` and `npm run typecheck` check the page. Add `-w backend` for the API. Its
+tests run on an in-memory Postgres, so they need no database.
 
 ## How it is built
 
-- Next.js, React and TypeScript. Tailwind holds the design tokens, CSS Modules hold component styles.
-- Feature folders. See [docs/architecture.md](docs/architecture.md).
-- `src/features/bundle-builder/data/bundle.json` holds the steps, products, prices and starting
-  bundle. Adding a product means adding data, not markup.
-- State is one reducer that stores quantities per colour. Counters, review lines and totals are
-  calculated from it. There is no backend; saving uses `localStorage`.
+- **Page** (`src/`): Next.js, React and TypeScript. Tailwind holds the design tokens, CSS Modules hold
+  component styles. One reducer stores quantities per colour; counters, review lines and totals are
+  calculated from it.
+- **API** (`backend/`): NestJS 12, Drizzle and Prisma Postgres.
+- **Shared** (`shared/`): an npm package both sides install. It has the zod schemas, the types that come
+  from them, and the price calculation. Zod follows Standard Schema, so Nest uses the same schemas to
+  check requests, shape responses and write the Swagger page. The page uses them to check answers.
+- `shared/data/bundle.json` holds the steps, products, prices and starting bundle. Adding a product means
+  adding data, not markup.
+
+The folder rules of both sides are in [docs/architecture.md](docs/architecture.md), and lint enforces them.
 
 ## Decisions
 
@@ -37,10 +60,14 @@ npm run dev        # http://localhost:3000
   sensors". It always names the real next step.
 - **Tablet.** The five-in-a-row frame is a suggested tablet layout, so it is used below 1240px.
 - **Steps 2 to 4** have no open design. They use the same card.
+- **Saving** always keeps a copy in the browser, so it works offline. With the backend on, the bundle is
+  also saved there and that copy is the one a reload shows.
+- **Checkout** is priced again by the server. Prices in the request are ignored.
 - **Shipping** is free and is not counted in the savings, as in the design.
 - **Financing** keeps the design's ratio to the total ($19.19 a month for $187.89).
 
 ## Not finished
 
-- Checkout shows a confirmation only.
+- Checkout stores an order and shows its number. There is no payment.
+- There are no user accounts. Whoever has the id of a saved bundle can open it.
 - "Learn More" opens wyze.com, because the design gives no product links.

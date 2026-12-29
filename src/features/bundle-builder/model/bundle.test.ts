@@ -1,11 +1,13 @@
+import { parseBundle } from "@bundle-builder/shared/bundle";
+import bundle from "@bundle-builder/shared/bundle.json";
+import { type BundleState, CatalogSchema, type Product } from "@bundle-builder/shared/catalog";
+import { bundleTotals, reviewGroups, selectedProductCount } from "@bundle-builder/shared/pricing";
 import { describe, expect, it } from "vitest";
 import { formatMoney } from "@/lib/format-money";
+import { activeQuantity } from "./active-variant";
 import { bundleReducer } from "./bundle-reducer";
-import { catalog } from "./catalog";
-import { parseBundle } from "./saved-bundle";
-import { activeQuantity, bundleTotals, reviewGroups, selectedProductCount } from "./selectors";
-import type { BundleState, Product } from "./types";
 
+const catalog = CatalogSchema.parse(bundle);
 const initial = catalog.initialState;
 
 function product(id: string): Product {
@@ -18,11 +20,11 @@ function setQuantity(state: BundleState, id: string, quantity: number, variantId
   return bundleReducer(state, { type: "quantityChanged", product: product(id), variantId, quantity });
 }
 
-const lines = (state: BundleState) => reviewGroups(catalog, state).flatMap((group) => group.lines);
+const lines = (state: BundleState) => reviewGroups(catalog, state.quantities).flatMap((group) => group.lines);
 
 describe("initial bundle", () => {
   it("adds up to the totals in the design", () => {
-    const totals = bundleTotals(catalog, reviewGroups(catalog, initial));
+    const totals = bundleTotals(catalog, reviewGroups(catalog, initial.quantities));
     expect(formatMoney(totals.current)).toBe("$187.89");
     expect(formatMoney(totals.compareAt)).toBe("$238.81");
     expect(formatMoney(totals.savings)).toBe("$50.92");
@@ -41,7 +43,7 @@ describe("initial bundle", () => {
   });
 
   it("counts selected products per step", () => {
-    expect(catalog.steps.map((step) => selectedProductCount(catalog, initial, step.id))).toEqual([2, 1, 2, 1]);
+    expect(catalog.steps.map((step) => selectedProductCount(catalog, initial.quantities, step.id))).toEqual([2, 1, 2, 1]);
   });
 });
 
@@ -56,7 +58,7 @@ describe("variants", () => {
       ["Wyze Cam v4 (White)", 2],
       ["Wyze Cam v4 (Black)", 1],
     ]);
-    expect(selectedProductCount(catalog, both, "cameras")).toBe(2);
+    expect(selectedProductCount(catalog, both.quantities, "cameras")).toBe(2);
   });
 });
 

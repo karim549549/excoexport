@@ -1,0 +1,17 @@
+{
+  "name": "@bundle-builder/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./bundle.json": "./data/bundle.json",
+    "./*": { "types": "./dist/*.d.ts", "default": "./dist/*.js" }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

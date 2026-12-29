@@ -1,12 +1,12 @@
+import { quantityLimits } from "@bundle-builder/shared/bundle";
+import type { Catalog, Category, Product } from "@bundle-builder/shared/catalog";
+import type { ReviewLine } from "@bundle-builder/shared/pricing";
 import Image from "next/image";
 import type { Dispatch } from "react";
 import { Price } from "@/components/ui/price";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { classNames } from "@/lib/class-names";
 import type { BundleAction } from "../model/bundle-reducer";
-import { quantityLimits } from "../model/catalog";
-import type { ReviewLine } from "../model/selectors";
-import type { Catalog, Category, Product } from "../model/types";
 import styles from "./review-line.module.css";
 
 type ProductLineProps = {

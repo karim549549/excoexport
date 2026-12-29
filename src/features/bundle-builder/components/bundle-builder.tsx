@@ -1,13 +1,13 @@
 "use client";
 
+import type { Catalog } from "@bundle-builder/shared/catalog";
 import { useBundle } from "../hooks/use-bundle";
-import { catalog } from "../model/catalog";
 import styles from "./bundle-builder.module.css";
 import { ReviewPanel } from "./review-panel";
 import { StepList } from "./step-list";
 
-export function BundleBuilder() {
-  const { state, dispatch } = useBundle();
+export function BundleBuilder({ catalog }: { catalog: Catalog }) {
+  const { state, dispatch } = useBundle(catalog);
 
   return (
     <main className={styles.page}>

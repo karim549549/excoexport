@@ -1,5 +1,5 @@
-import { lineKey, productLineKeys } from "./catalog";
-import type { BundleState, Catalog, Category, LineKey, Price, Product, StepId, Variant } from "./types";
+import { lineKey, productLineKeys } from "./bundle.js";
+import type { Catalog, Category, LineKey, Price, Product, Quantities, StepId, Variant } from "./catalog.js";
 
 export type ReviewLine = {
   key: LineKey;
@@ -19,32 +19,24 @@ export type Totals = {
   monthlyFinancing: number;
 };
 
-export function activeVariantId(state: BundleState, product: Product): string | undefined {
-  return state.activeVariants[product.id] ?? product.variants?.[0]?.id;
-}
-
-export function activeQuantity(state: BundleState, product: Product): number {
-  return state.quantities[lineKey(product, activeVariantId(state, product))] ?? 0;
-}
-
-export function isProductSelected(state: BundleState, product: Product): boolean {
-  return productLineKeys(product).some((key) => (state.quantities[key] ?? 0) > 0);
+export function isProductSelected(quantities: Quantities, product: Product): boolean {
+  return productLineKeys(product).some((key) => (quantities[key] ?? 0) > 0);
 }
 
 /** Counts products, not units: two colours of one camera are one selected product. */
-export function selectedProductCount(catalog: Catalog, state: BundleState, stepId: StepId): number {
+export function selectedProductCount(catalog: Catalog, quantities: Quantities, stepId: StepId): number {
   return catalog.products.filter(
-    (product) => product.stepId === stepId && isProductSelected(state, product),
+    (product) => product.stepId === stepId && isProductSelected(quantities, product),
   ).length;
 }
 
-export function reviewGroups(catalog: Catalog, state: BundleState): ReviewGroup[] {
+export function reviewGroups(catalog: Catalog, quantities: Quantities): ReviewGroup[] {
   return catalog.categories
     .map((category) => ({
       ...category,
       lines: catalog.products
         .filter((product) => product.categoryId === category.id)
-        .flatMap((product) => productLines(state, product)),
+        .flatMap((product) => productLines(quantities, product)),
     }))
     .filter((group) => group.lines.length > 0);
 }
@@ -64,15 +56,13 @@ export function bundleTotals(catalog: Catalog, groups: ReviewGroup[]): Totals {
   };
 }
 
-function productLines(state: BundleState, product: Product): ReviewLine[] {
+function productLines(quantities: Quantities, product: Product): ReviewLine[] {
   const options: (Variant | undefined)[] = product.variants ?? [undefined];
-  const chosen = options.filter(
-    (variant) => (state.quantities[lineKey(product, variant?.id)] ?? 0) > 0,
-  );
+  const chosen = options.filter((variant) => (quantities[lineKey(product, variant?.id)] ?? 0) > 0);
 
   return chosen.map((variant) => {
     const key = lineKey(product, variant?.id);
-    const quantity = state.quantities[key];
+    const quantity = quantities[key];
     return {
       key,
       product,
