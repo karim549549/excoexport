@@ -60,6 +60,9 @@ function productLines(quantities: Quantities, product: Product): ReviewLine[] {
   const options: (Variant | undefined)[] = product.variants ?? [undefined];
   const chosen = options.filter((variant) => (quantities[lineKey(product, variant?.id)] ?? 0) > 0);
 
+  // The design leaves the colour out for the first one alone. Any other choice has to say it.
+  const showsColour = chosen.length > 1 || chosen[0] !== options[0];
+
   return chosen.map((variant) => {
     const key = lineKey(product, variant?.id);
     const quantity = quantities[key];
@@ -67,7 +70,7 @@ function productLines(quantities: Quantities, product: Product): ReviewLine[] {
       key,
       product,
       variant,
-      name: chosen.length > 1 && variant ? `${product.name} (${variant.label})` : product.name,
+      name: showsColour && variant ? `${product.name} (${variant.label})` : product.name,
       quantity,
       price: multiplyPrice(product.bundlePrice ?? product.price, quantity),
     };

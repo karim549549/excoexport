@@ -16,17 +16,19 @@ export function useBundle(catalog: Catalog) {
   }, [state]);
 
   useEffect(() => {
+    // Every save writes this browser's copy first, so it is never older than the one in the API.
     const stored = readStoredBundle(catalog);
-    if (!stored) return;
-    // This browser's copy shows at once. The saved one replaces it unless the shopper is already editing.
-    dispatch({ type: "restored", state: stored });
+    if (stored) {
+      dispatch({ type: "restored", state: stored });
+      return;
+    }
     const id = readBundleId();
     if (!id) return;
 
     let isCurrent = true;
     fetchSavedBundle(id).then((saved) => {
       const state = saved && parseBundle(catalog, saved.state);
-      const isUntouched = latestState.current === stored;
+      const isUntouched = latestState.current === catalog.initialState;
       if (state && isCurrent && isUntouched) dispatch({ type: "restored", state });
     });
     return () => {

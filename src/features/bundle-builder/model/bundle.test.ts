@@ -2,10 +2,11 @@ import { parseBundle } from "bundle-builder-shared/bundle";
 import bundle from "bundle-builder-shared/bundle.json";
 import { type BundleState, CatalogSchema, type Product } from "bundle-builder-shared/catalog";
 import { bundleTotals, reviewGroups, selectedProductCount } from "bundle-builder-shared/pricing";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { formatMoney } from "@/lib/format-money";
 import { activeQuantity } from "./active-variant";
 import { bundleReducer } from "./bundle-reducer";
+import { readStoredBundle, storeBundle } from "./saved-bundle";
 
 const catalog = CatalogSchema.parse(bundle);
 const initial = catalog.initialState;
@@ -62,6 +63,13 @@ describe("variants", () => {
   });
 });
 
+describe("colour in the review", () => {
+  it("is named when the only colour chosen is not the first one", () => {
+    const onlyBlack = setQuantity(setQuantity(initial, "cam-v4", 0, "white"), "cam-v4", 1, "black");
+    expect(lines(onlyBlack)[0].name).toBe("Wyze Cam v4 (Black)");
+  });
+});
+
 describe("quantity limits", () => {
   it("never goes below zero and drops the line at zero", () => {
     const none = setQuantity(initial, "cam-v4", -1, "white");
@@ -75,6 +83,28 @@ describe("quantity limits", () => {
 });
 
 describe("saved bundle", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("is read back from the browser with the latest save", () => {
+    const storage = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+      },
+    });
+    expect(readStoredBundle(catalog)).toBeNull();
+
+    storeBundle(setQuantity(initial, "cam-v4", 2, "white"));
+    const latest = bundleReducer(setQuantity(initial, "cam-v4", 3, "black"), {
+      type: "variantSelected",
+      productId: "cam-v4",
+      variantId: "black",
+    });
+    expect(storeBundle(latest)).toBe(true);
+    expect(readStoredBundle(catalog)).toEqual(latest);
+  });
+
   it("comes back exactly as it was saved", () => {
     let state = setQuantity(initial, "cam-floodlight-v2", 3, "black");
     state = bundleReducer(state, { type: "variantSelected", productId: "cam-floodlight-v2", variantId: "black" });

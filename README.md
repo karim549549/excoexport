@@ -51,7 +51,8 @@ hold no source code or development packages.
 ### Checks
 
 `npm test`, `npm run lint` and `npm run typecheck` check the page. Add `-w backend` for the API. Its
-tests run on an in-memory Postgres, so they need no database.
+tests run on an in-memory Postgres, so they need no database. After editing `shared/src`, run
+`npm run build -w shared` so both sides see the change.
 
 ## How it is built
 
@@ -83,14 +84,19 @@ The folder rules of both sides are in [docs/architecture.md](docs/architecture.m
   sensors". It always names the real next step.
 - **Tablet.** The five-in-a-row frame is a suggested tablet layout, so it is used below 1240px.
 - **Steps 2 to 4** have no open design. They use the same card.
-- **Saving** always keeps a copy in the browser, so it works offline. With the backend on, the bundle is
-  also saved there and that copy is the one a reload shows.
+- **Saving** writes to `localStorage` first, and a reload always shows that copy, so it works offline. With
+  the backend on, the bundle is also saved there. The page reads it only if the browser's copy is unreadable.
+- **Colour names in the review.** The design writes "Wyze Cam v4" with no colour, so the first colour alone
+  shows no name. The colour is named when it is another one, or when several are chosen.
 - **Checkout** is priced again by the server. Prices in the request are ignored.
 - **Shipping** is free and is not counted in the savings, as in the design.
 - **Financing** keeps the design's ratio to the total ($19.19 a month for $187.89).
 
 ## Not finished
 
+- Without the backend, saving and checkout still work, but the browser console shows their failed API calls.
+- The tests cover the state, prices and saving, not the React components. Those were checked
+  with a browser script that is not in the repository.
 - Checkout stores an order and shows its number. There is no payment.
 - There are no user accounts. Whoever has the id of a saved bundle can open it.
 - "Learn More" opens wyze.com, because the design gives no product links.
