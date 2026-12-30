@@ -40,6 +40,7 @@ export const VariantSchema = z.object({
   label: z.string().min(1),
   swatch: ImageAssetSchema,
   chipWidth: z.number().optional(),
+  labelWidth: z.number().optional(),
 });
 export type Variant = z.infer<typeof VariantSchema>;
 
@@ -56,10 +57,18 @@ export const ProductPresentationSchema = z.object({
     .object({ plain: z.string(), accent: z.string() })
     .optional()
     .describe("Two-colour name, used by the plan in the review panel"),
-  thumbnail: z.object({ scale: z.number().optional(), height: z.number().optional() }).optional(),
+  thumbnail: z
+    .object({
+      scale: z.number().optional(),
+      height: z.number().optional(),
+      priceWidth: z.number().optional(),
+    })
+    .optional()
+    .describe("Sizes of its line in the review panel, in pixels"),
   cardLayout: z
     .object({
       gap: z.number().optional(),
+      badgeWidth: z.number().optional(),
       contentWidth: z.number().optional(),
       variantGap: z.number().optional(),
     })

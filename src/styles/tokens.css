@@ -46,9 +46,20 @@
  */
 :root {
   --fit-price: -0.6px;
-  --fit-total: -0.9px;
+  --fit-review-price: -0.8px;
+  --fit-total: -0.77px;
+  --fit-total-before: 0.12px;
   --fit-button: 0.4px;
-  --fit-financing: 0.25px;
+  --fit-next: 0.1px;
+  --fit-financing: 0.17px;
+  --fit-badge: -0.08px;
+  --fit-title: 0.13px;
+  --fit-review-title: -0.1px;
+  --fit-group: -0.25px;
+  --fit-count: 0.25px;
+  --fit-text: 0.06px;
+  --fit-link: -0.1px;
+  --fit-save: -0.12px;
 }
 
 /* Figma draws half-pixel lines. A normal screen shows them as one pixel at half strength. */

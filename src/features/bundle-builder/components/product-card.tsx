@@ -31,6 +31,7 @@ export function ProductCard({ product, state, dispatch }: ProductCardProps) {
           "--media-width": `${image.width}px`,
           "--media-height": `${image.height}px`,
           "--media-gap": cardLayout?.gap && `${cardLayout.gap}px`,
+          "--badge-width": cardLayout?.badgeWidth && `${cardLayout.badgeWidth}px`,
           "--content-width": cardLayout?.contentWidth && `${cardLayout.contentWidth}px`,
           "--variant-gap": cardLayout?.variantGap && `${cardLayout.variantGap}px`,
         } as CSSProperties

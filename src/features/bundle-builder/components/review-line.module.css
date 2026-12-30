@@ -30,6 +30,7 @@
 
 .plan {
   --fit-price: 0px;
+  --fit-review-price: 0px;
 
   display: flex;
   align-items: flex-start;

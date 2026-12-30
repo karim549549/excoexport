@@ -2,7 +2,7 @@ import { quantityLimits } from "bundle-builder-shared/bundle";
 import type { Catalog, Category, Product } from "bundle-builder-shared/catalog";
 import type { ReviewLine } from "bundle-builder-shared/pricing";
 import Image from "next/image";
-import type { Dispatch } from "react";
+import type { CSSProperties, Dispatch } from "react";
 import { Price } from "@/components/ui/price";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { classNames } from "@/lib/class-names";
@@ -20,7 +20,12 @@ export function ProductLine({ line, priceAlign, dispatch }: ProductLineProps) {
   const { scale = 1, height = 41 } = product.thumbnail ?? {};
 
   return (
-    <div className={classNames(styles.line, priceAlign === "top" && styles.priceOnTop)}>
+    <div
+      className={classNames(styles.line, priceAlign === "top" && styles.priceOnTop)}
+      style={
+        { "--price-width": product.thumbnail?.priceWidth && `${product.thumbnail.priceWidth}px` } as CSSProperties
+      }
+    >
       <div className={styles.thumbnail} style={{ height }}>
         <Image
           src={product.image.src}

@@ -39,11 +39,12 @@ export class CatalogQueryHandler extends BaseQueryHandler {
       products: productRows.map(({ position: _, presentation, ...row }) => {
         const variants = variantRows
           .filter(({ productId }) => productId === row.id)
-          .map(({ id, label, swatch, chipWidth }) => ({
+          .map(({ id, label, swatch, chipWidth, labelWidth }) => ({
             id,
             label,
             swatch,
             chipWidth: chipWidth ?? undefined,
+            labelWidth: labelWidth ?? undefined,
           }));
         return {
           ...row,

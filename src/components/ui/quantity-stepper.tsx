@@ -24,7 +24,7 @@ export function QuantityStepper({ label, quantity, min, max, variant, onChange }
       >
         <MinusIcon />
       </button>
-      <span aria-live="polite" className={styles.quantity}>
+      <span aria-live="polite" data-quantity={quantity} className={styles.quantity}>
         {quantity}
       </span>
       <button

@@ -62,6 +62,7 @@ export const productVariants = pgTable(
     label: text().notNull(),
     swatch: jsonb().$type<Variant['swatch']>().notNull(),
     chipWidth: integer('chip_width'),
+    labelWidth: integer('label_width'),
   },
   (table) => [primaryKey({ columns: [table.productId, table.id] })],
 );

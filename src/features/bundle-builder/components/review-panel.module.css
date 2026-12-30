@@ -24,7 +24,7 @@
   font-size: 22px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: calc(var(--tracking-wide) + var(--fit-review-title));
 }
 
 .intro {
@@ -47,7 +47,7 @@
   font-size: 12px;
   font-weight: 300;
   line-height: 16px;
-  letter-spacing: 0.03em;
+  letter-spacing: calc(0.03em + var(--fit-group));
   text-transform: uppercase;
 }
 
@@ -86,7 +86,8 @@
 
 @media (width >= 1240px) {
   .panel {
-    border-radius: var(--radius-panel);
+    /* The design leaves the bottom left corner square. */
+    border-radius: var(--radius-panel) var(--radius-panel) var(--radius-panel) 0;
   }
 
   .label {

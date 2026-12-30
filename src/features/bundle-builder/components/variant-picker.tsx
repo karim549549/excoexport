@@ -13,7 +13,7 @@ type VariantPickerProps = {
 export function VariantPicker({ productName, variants, selectedId, onSelect }: VariantPickerProps) {
   return (
     <div role="group" aria-label={`${productName} colour`} className={styles.variants}>
-      {variants.map(({ id, label, swatch, chipWidth }) => (
+      {variants.map(({ id, label, swatch, chipWidth, labelWidth }) => (
         <button
           key={id}
           type="button"
@@ -22,8 +22,16 @@ export function VariantPicker({ productName, variants, selectedId, onSelect }: V
           style={chipWidth ? { width: chipWidth } : undefined}
           onClick={() => onSelect(id)}
         >
-          <Image src={swatch.src} alt="" width={swatch.width} height={swatch.height} />
-          {label}
+          <Image
+            src={swatch.src}
+            alt=""
+            width={swatch.width}
+            height={swatch.height}
+            style={{ width: swatch.width, height: swatch.height }}
+          />
+          <span className={styles.label} style={{ width: labelWidth }}>
+            {label}
+          </span>
         </button>
       ))}
     </div>

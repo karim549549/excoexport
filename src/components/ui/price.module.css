@@ -31,6 +31,11 @@
   color: var(--color-brand);
 }
 
+/* The spacing above is for digits, not for the word FREE. */
+.free {
+  letter-spacing: 0;
+}
+
 .review .compareAt {
   color: var(--color-gray-600);
   font-weight: 500;
@@ -48,7 +53,10 @@
 }
 
 @media (width >= 1240px) {
+  /* Keeps the steppers in one column, as in the design, whatever the price is. */
   .review {
+    min-width: var(--price-width, 39px);
     font-size: 14px;
+    letter-spacing: calc(0.005em + var(--fit-review-price));
   }
 }

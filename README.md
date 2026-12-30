@@ -74,6 +74,9 @@ The folder rules of both sides are in [docs/architecture.md](docs/architecture.m
   uses Urbanist, a free font scaled and spaced to sit where the design's text sits. The letter shapes
   still differ. To use Gilroy, add its files in `src/styles/fonts.ts` and set the `--fit-*` values in
   `src/styles/tokens.css` to 0.
+- **Match with the design.** Cards, buttons, images and lines were compared with the Figma frame at 1440px.
+  Outside the text, 0.03% of the pixels differ visibly, all on the edges of images, icons and lines. The text
+  cannot match exactly without Gilroy: most lines are within 2px of the design's width, a few are 3 to 6px off.
 - **Two prices for Cam Pan v3.** The card says $34.98 but the review charges $47.98 for two. Both are
   kept, as `price` and `bundlePrice`, so the page matches the design and the total is $187.89.
 - **Card spacing.** A few cards differ by some pixels in the design. Those values are in the data

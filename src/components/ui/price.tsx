@@ -18,7 +18,7 @@ export function Price({ current, compareAt, suffix, variant }: PriceProps) {
           {formatPrice(compareAt, suffix)}
         </s>
       )}
-      <span className={styles.current}>{formatPrice(current, suffix)}</span>
+      <span className={classNames(styles.current, current === 0 && styles.free)}>{formatPrice(current, suffix)}</span>
     </div>
   );
 }

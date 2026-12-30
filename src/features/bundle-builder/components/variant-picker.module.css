@@ -22,7 +22,14 @@
 }
 
 .chip img {
+  flex-shrink: 0;
   max-width: none;
+  object-fit: fill;
+}
+
+.label {
+  text-align: left;
+  white-space: nowrap;
 }
 
 .selected {

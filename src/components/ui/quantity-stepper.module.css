@@ -47,6 +47,17 @@
   line-height: 20px;
 }
 
+/* The width of these digits in Gilroy, so the buttons beside them stay where the design has them. */
+.card .quantity[data-quantity="0"] {
+  min-width: 11px;
+  text-align: center;
+}
+
+.card .quantity[data-quantity="1"] {
+  min-width: 6px;
+  text-align: center;
+}
+
 .review {
   justify-content: space-between;
   width: 72px;

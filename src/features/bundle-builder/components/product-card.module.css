@@ -23,6 +23,7 @@
   position: absolute;
   top: 0;
   left: 0;
+  min-width: var(--badge-width, 0);
   padding: 2px 6px;
   border-radius: var(--radius-panel);
   background: var(--color-brand);
@@ -30,6 +31,8 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 15px;
+  letter-spacing: var(--fit-badge);
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -51,12 +54,13 @@
   color: var(--color-ink-soft);
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: calc(var(--tracking-wide) + var(--fit-text));
   white-space: pre-wrap;
 }
 
 .learnMore {
   color: var(--color-link);
+  letter-spacing: calc(var(--tracking-wide) + var(--fit-link));
   white-space: nowrap;
   text-decoration: underline;
   text-decoration-skip-ink: none;

@@ -84,7 +84,8 @@
         "height": 137
       },
       "cardLayout": {
-        "gap": 19
+        "gap": 19,
+        "badgeWidth": 65
       },
       "variants": [
         {
@@ -94,7 +95,8 @@
             "src": "/images/swatches/cam-v4-white.png",
             "width": 28,
             "height": 28
-          }
+          },
+          "labelWidth": 30
         },
         {
           "id": "grey",
@@ -104,7 +106,8 @@
             "width": 28,
             "height": 27
           },
-          "chipWidth": 63
+          "chipWidth": 63,
+          "labelWidth": 24
         },
         {
           "id": "black",
@@ -113,9 +116,13 @@
             "src": "/images/swatches/cam-v4-black.png",
             "width": 23,
             "height": 22
-          }
+          },
+          "labelWidth": 28
         }
-      ]
+      ],
+      "thumbnail": {
+        "priceWidth": 41
+      }
     },
     {
       "id": "cam-pan-v3",
@@ -141,7 +148,8 @@
       },
       "cardLayout": {
         "gap": 19,
-        "contentWidth": 205
+        "contentWidth": 205,
+        "badgeWidth": 63
       },
       "variants": [
         {
@@ -151,7 +159,8 @@
             "src": "/images/swatches/cam-pan-v3-white.png",
             "width": 22,
             "height": 22
-          }
+          },
+          "labelWidth": 30
         },
         {
           "id": "black",
@@ -160,7 +169,8 @@
             "src": "/images/swatches/cam-pan-v3-black.png",
             "width": 22,
             "height": 22
-          }
+          },
+          "labelWidth": 28
         }
       ]
     },
@@ -185,7 +195,8 @@
       "cardLayout": {
         "gap": 13,
         "contentWidth": 205,
-        "variantGap": 8
+        "variantGap": 8,
+        "badgeWidth": 65
       },
       "variants": [
         {
@@ -195,7 +206,8 @@
             "src": "/images/swatches/cam-floodlight-v2-white.png",
             "width": 24,
             "height": 25
-          }
+          },
+          "labelWidth": 30
         },
         {
           "id": "black",
@@ -204,7 +216,8 @@
             "src": "/images/swatches/cam-floodlight-v2-black.png",
             "width": 22,
             "height": 22
-          }
+          },
+          "labelWidth": 28
         }
       ]
     },
@@ -258,7 +271,8 @@
             "src": "/images/products/battery-cam-pro.png",
             "width": 22,
             "height": 22
-          }
+          },
+          "labelWidth": 30
         },
         {
           "id": "black",
@@ -267,7 +281,8 @@
             "src": "/images/swatches/battery-cam-pro-black.png",
             "width": 22,
             "height": 22
-          }
+          },
+          "labelWidth": 28
         }
       ]
     },
